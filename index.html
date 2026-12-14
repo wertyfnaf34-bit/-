@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квіз · Вікторина на ерудицію</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+
+<div class="bg-blobs" aria-hidden="true">
+    <span></span><span></span><span></span>
+</div>
+
+<main class="app-container">
+    <button id="mute-btn" class="icon-btn" type="button" aria-label="Звук увімкнено/вимкнено">🔊</button>
+
+    <!-- Стартовий екран -->
+    <section id="start-screen" class="screen">
+        <div class="logo">🧠</div>
+        <h1>Вікторина на ерудицію</h1>
+        <p class="subtitle">4 теми · 12 запитань · 30 секунд на кожне</p>
+
+        <form id="name-form" autocomplete="off">
+            <label for="name-input">Як тебе звати?</label>
+            <input type="text" id="name-input" maxlength="20" placeholder="Введи своє ім'я" required>
+
+            <button type="submit" id="start-btn" class="btn-primary">Далі →</button>
+        </form>
+
+        <div class="btn-row">
+            <button type="button" id="leaderboard-btn" class="btn-secondary">🏆 Таблиця лідерів</button>
+            <button type="button" id="badges-btn" class="btn-secondary">🎖 Досягнення</button>
+        </div>
+    </section>
+
+    <!-- Вибір теми -->
+    <section id="category-screen" class="screen hide">
+        <h2 id="cat-greeting">Обери тему</h2>
+        <div id="categories" class="cat-grid"></div>
+        <div class="btn-row">
+            <button type="button" id="cat-lb-btn" class="btn-secondary">🏆 Лідери</button>
+            <button type="button" id="cat-badges-btn" class="btn-secondary">🎖 Досягнення</button>
+            <button type="button" id="cat-back-btn" class="btn-secondary">← Змінити ім'я</button>
+        </div>
+    </section>
+
+    <!-- Екран квізу -->
+    <section id="quiz-screen" class="screen hide">
+        <div class="header">
+            <span id="player-name" class="chip">Гравець</span>
+            <span id="score-display" class="chip">Бали: 0</span>
+            <span id="timer" class="chip">⏱ 30</span>
+        </div>
+
+        <div class="progress"><div id="progress-bar"></div></div>
+        <div class="timer-track"><div id="timer-bar"></div></div>
+
+        <div id="qa">
+            <p id="question-counter" class="counter">Запитання 1 з 12</p>
+            <h2 id="question-text">Запитання</h2>
+            <div id="answers-container"></div>
+        </div>
+        <p class="hint">Можна натискати клавіші 1–4</p>
+    </section>
+
+    <!-- Екран результату -->
+    <section id="result-screen" class="screen hide">
+        <div id="result-emoji" class="logo">🏆</div>
+        <h2>Квіз завершено!</h2>
+        <p id="result-text"></p>
+        <p id="result-comment" class="subtitle"></p>
+        <p id="result-best" class="best"></p>
+        <div id="new-badges" class="new-badges"></div>
+        <div class="btn-row">
+            <button id="restart-btn" class="btn-primary">Ще раз</button>
+            <button id="other-cat-btn" class="btn-secondary">Інша тема</button>
+            <button id="result-leaderboard-btn" class="btn-secondary">🏆 Лідери</button>
+            <button id="result-badges-btn" class="btn-secondary">🎖 Досягнення</button>
+        </div>
+    </section>
+
+    <!-- Таблиця лідерів -->
+    <section id="leaderboard-screen" class="screen hide">
+        <h2>🏆 Таблиця лідерів</h2>
+        <div id="lb-cats" class="tabs"></div>
+        <div id="lb-periods" class="tabs"></div>
+        <ol id="leaderboard-list" class="leaderboard"></ol>
+        <p id="leaderboard-empty" class="subtitle hide"></p>
+        <div class="btn-row">
+            <button id="lb-back-btn" class="btn-primary">Назад</button>
+        </div>
+    </section>
+
+    <!-- Досягнення -->
+    <section id="badges-screen" class="screen hide">
+        <h2>🎖 Досягнення</h2>
+        <p id="badges-count" class="subtitle"></p>
+        <div id="badges-grid" class="badges-grid"></div>
+        <div class="btn-row">
+            <button id="badges-back-btn" class="btn-primary">Назад</button>
+        </div>
+    </section>
+</main>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
